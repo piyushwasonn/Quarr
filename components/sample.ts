@@ -1,7 +1,8 @@
 import type { Citation } from "@/engine/types";
 import type { EvidencePage } from "./FindingCard";
 
-// A real finding produced by the engine against the "Glow Basics" test fixture.
+// A real finding produced by the engine against the "Glow Basics" test fixture. The screenshot
+// is that store's returns page restyled for the homepage, with exactly the text the engine read.
 export const SAMPLE_FINDING: {
   lens: string;
   title: string;
@@ -23,7 +24,7 @@ export const SAMPLE_FINDING: {
     url: "https://glowbasics.example/policies/refund-policy",
     snippet: "[INSERT COMPANY NAME] accepts returns of eligible items. To be eligible for a return, your item must be unused…",
     viewport: "mobile",
-    box: { x: 12, y: 190, w: 366, h: 116 },
+    box: { x: 22, y: 204, w: 346, h: 149 },
   },
-  page: { kind: "RETURNS", mobileShot: "sample/returns-mobile.jpg", desktopShot: null, mobileHeight: 844, desktopHeight: null, finalUrl: null, url: "" },
+  page: { kind: "RETURNS", mobileShot: "sample/returns-mobile-v2.jpg", desktopShot: null, mobileHeight: 844, desktopHeight: null, finalUrl: null, url: "" },
 };

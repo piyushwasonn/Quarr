@@ -29,12 +29,14 @@ export function Shot({
     <div className={`shot${phone ? " phone" : ""}`} style={{ aspectRatio: `${pageWidth} / ${win}` }}>
       <div className="shot-inner" style={{ transform: `translateY(-${pct(top, h)})` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} loading="lazy" />
+        <img src={src} alt={alt} decoding="async" />
         {box && (
           <div
             className="shot-box"
             style={{ left: pct(Math.max(0, box.x - 4), pageWidth), top: pct(Math.max(0, box.y - 4), h), width: pct(Math.min(box.w + 8, pageWidth), pageWidth), height: pct(box.h + 8, h) }}
-          />
+          >
+            <span className="shot-tag">Seen here</span>
+          </div>
         )}
       </div>
     </div>

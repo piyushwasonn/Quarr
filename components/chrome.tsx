@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeaderShell, NavLinks } from "./NavLinks";
 
 /* Brand artwork from the QUARR Logo, Icon and Font Guide (public/brand/, docs/brand/).
    Never retype "QUARR" to stand in for the logo. The full logo carries the strapline,
@@ -22,21 +23,18 @@ export function Wordmark({ href = "/" }: { href?: string }) {
 
 export function SiteHeader() {
   return (
-    <header className="site-header">
+    <HeaderShell>
       <div className="wrap">
         <Wordmark />
         <nav className="nav" aria-label="Main">
-          <Link href="/approach" className="hide-sm">Our approach</Link>
-          <Link href="/about" className="hide-sm">About</Link>
-          <Link href="/#sample" className="hide-sm">Sample</Link>
-          <Link href="/#pricing" className="hide-sm">Pricing</Link>
-          <Link href="/account">Sign in</Link>
-          <Link href="/#start" className="btn btn-sm btn-primary">
-            Free store check
+          <NavLinks />
+          <Link href="/account" className="nav-signin">Sign in</Link>
+          <Link href="/#start" className="btn btn-sm btn-primary btn-cta">
+            Free store check <span className="btn-arrow" aria-hidden>→</span>
           </Link>
         </nav>
       </div>
-    </header>
+    </HeaderShell>
   );
 }
 

@@ -4,6 +4,7 @@ import { FindingCard } from "@/components/FindingCard";
 import { ScanForm } from "@/components/ScanForm";
 import { SAMPLE_FINDING } from "@/components/sample";
 import { CHECKS } from "@/engine/checks";
+import { LensExplorer, type LensCard } from "@/components/LensExplorer";
 import { LENSES, STAGES } from "@/engine/framework/lenses";
 import { priceOf, rupees } from "@/lib/payments";
 import { FOUNDER, jsonLd, pageMetadata, siteUrl } from "@/lib/seo";
@@ -11,8 +12,17 @@ import { FOUNDER, jsonLd, pageMetadata, siteUrl } from "@/lib/seo";
 // Lenses with at least one check on a website walk: the honest "N of the 19" for the free First Look.
 const lensCount = new Set(CHECKS.map((c) => c.lens)).size;
 const checkedLens = new Set(CHECKS.map((c) => c.lens));
-// "Partly" where a lens also needs a person or the founder's numbers to answer in full.
-const freeLabel = (l: (typeof LENSES)[number]) => (l.site === "yes" ? "In the free First Look" : "Partly in the free First Look");
+// What the free First Look covers of each lens: in full, partly (it also needs a person or
+// the founder's numbers), or not at all (no website check yet). Plain values for the client.
+const lensCards: LensCard[] = LENSES.map((l) => ({
+  id: l.id,
+  code: l.code,
+  name: l.name,
+  question: l.buyerQuestion,
+  definition: l.definition,
+  stage: l.stage,
+  coverage: !checkedLens.has(l.id) ? "beyond" : l.site === "yes" ? "full" : "partly",
+}));
 
 export const metadata = pageMetadata(
   "/",
@@ -141,7 +151,10 @@ export default function Home() {
             Every finding points at the exact place on your store where we saw it, and ends with your next step. If we couldn&apos;t see something, we say so instead of guessing.
           </p>
         </div>
-        <FindingCard index={1} {...SAMPLE_FINDING} />
+        <div className="sample-stage">
+          <div className="sample-tag"><span className="sample-dot" aria-hidden />Sample finding · demonstration store</div>
+          <FindingCard index={1} {...SAMPLE_FINDING} />
+        </div>
         <p className="small muted" style={{ marginTop: 12 }}>From a demonstration store built for testing. Real First Looks use your live pages.</p>
       </section>
 
@@ -153,25 +166,7 @@ export default function Home() {
             Every finding belongs to one of them. Your free First Look checks {lensCount} of the 19 from your website. The rest need someone to place a test order, message your support or look at your own numbers, and your report tells you which instead of guessing.
           </p>
         </div>
-        <div className="lens-grid">
-          {STAGES.map((stage) => (
-            <div key={stage.id} className="lens-stage">
-              <p className="eyebrow">{stage.name}</p>
-              <ul className="list-clean">
-                {LENSES.filter((l) => l.stage === stage.id).map((l) => (
-                  <li key={l.id} className="lens-item">
-                    <span className="lens-code">{l.code}</span>
-                    <div>
-                      <strong>{l.name}</strong>
-                      <p className="small muted">{l.buyerQuestion}</p>
-                      {checkedLens.has(l.id) ? <span className="lens-auto">{freeLabel(l)}</span> : null}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <LensExplorer stages={STAGES.map((st) => ({ id: st.id, name: st.name }))} lenses={lensCards} />
       </section>
 
       <section className="section wrap">
